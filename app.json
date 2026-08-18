@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "GEOTrace",
+    "slug": "geotrace",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a1a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.geotrace.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "GEOTrace needs your location to record travel footprints.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "GEOTrace needs background location to trace your journeys.",
+        "NSPhotoLibraryUsageDescription": "GEOTrace needs photo access to extract GPS metadata from your images."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#0a0a1a"
+      },
+      "package": "com.geotrace.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "READ_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true,
+          "useSQLCipher": false,
+          "android": {
+            "enableForeignKeys": true
+          }
+        }
+      ],
+      [
+        "expo-gl",
+        {}
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "scheme": "geotrace"
+  }
+}
